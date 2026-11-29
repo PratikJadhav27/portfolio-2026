@@ -1,8 +1,8 @@
-﻿'use client'
+'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react'
+import { siteConfig } from '@/lib/site'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -10,19 +10,19 @@ const Footer = () => {
   const socialLinks = [
     {
       icon: <Github className="w-4 h-4" />,
-      url: 'https://github.com/PratikJadhav27',
+      url: siteConfig.github,
       name: 'GitHub',
       id: 'footer-github',
     },
     {
       icon: <Linkedin className="w-4 h-4" />,
-      url: 'https://www.linkedin.com/in/pratik-jadhav07/',
+      url: siteConfig.linkedin,
       name: 'LinkedIn',
       id: 'footer-linkedin',
     },
     {
       icon: <Mail className="w-4 h-4" />,
-      url: 'mailto:pratikja13@gmail.com',
+      url: `mailto:${siteConfig.email}`,
       name: 'Email',
       id: 'footer-email',
     },
@@ -39,111 +39,69 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-dark-950 border-t border-white/5 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-t from-dark-950 to-transparent" />
-
-      <div className="relative z-10 container-max section-padding py-12">
-        <div className="grid md:grid-cols-3 gap-10 mb-10">
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-xl overflow-hidden ring-1 ring-white/10">
-                <Image
-                  src="/logo.jpg"
-                  alt="Pratik Jadhav Logo"
-                  width={32}
-                  height={32}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <span className="font-heading font-bold text-white text-lg">
-                Pratik<span className="gradient-text">.</span>
+    <footer className="bg-dark-950 border-t border-white/5">
+      <div className="container-max section-padding py-10">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-white/5">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl overflow-hidden ring-1 ring-white/10">
+              <Image
+                src="/logo.jpg"
+                alt="Pratik Jadhav Logo"
+                width={32}
+                height={32}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <span className="font-heading font-bold text-white text-base block leading-tight">
+                {siteConfig.name}
               </span>
-            </div>
-            <p className="text-dark-400 text-sm leading-relaxed mb-5">
-              AI/ML Engineer building production-ready LLM agents, multimodal AI systems, and evaluation/observability infrastructure.
-            </p>
-            <div className="flex gap-2">
-              {socialLinks.map((social) => (
-                <motion.a
-                  key={social.id}
-                  id={social.id}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  aria-label={social.name}
-                  className="w-9 h-9 rounded-lg bg-dark-800 border border-white/5 flex items-center justify-center text-dark-400 hover:text-white hover:border-primary-500/40 hover:bg-primary-500/10 transition-all duration-300"
-                >
-                  {social.icon}
-                </motion.a>
-              ))}
+              <span className="text-dark-400 text-xs">{siteConfig.roleTitle}</span>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-heading font-semibold text-white text-sm mb-4">Navigation</h4>
-            <ul className="space-y-2.5">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-dark-400 hover:text-primary-400 transition-colors duration-200 text-sm"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-dark-400 hover:text-primary-400 transition-colors duration-200 text-sm"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
 
-          {/* Contact */}
-          <div>
-            <h4 className="font-heading font-semibold text-white text-sm mb-4">Contact</h4>
-            <div className="space-y-2.5 text-sm">
+          <div className="flex items-center gap-2">
+            {socialLinks.map((social) => (
               <a
-                href="mailto:pratikja13@gmail.com"
-                className="block text-dark-400 hover:text-primary-400 transition-colors duration-200"
+                key={social.id}
+                id={social.id}
+                href={social.url}
+                target={social.url.startsWith('http') ? '_blank' : undefined}
+                rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                aria-label={social.name}
+                className="w-9 h-9 rounded-lg bg-dark-900 border border-white/10 flex items-center justify-center text-dark-300 hover:text-white hover:border-primary-500/40 transition-colors duration-200"
               >
-                pratikja13@gmail.com
+                {social.icon}
               </a>
-              <a
-                href="tel:+919021130978"
-                className="block text-dark-400 hover:text-primary-400 transition-colors duration-200"
-              >
-                +91 9021130978
-              </a>
-              <p className="text-dark-500">Pune, Maharashtra, India</p>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-2 text-primary-400 hover:text-primary-300 font-medium text-xs transition-colors"
-              >
-                Download Resume
-              </a>
-            </div>
+            ))}
+            <a
+              href="#home"
+              id="back-to-top"
+              aria-label="Back to top"
+              className="w-9 h-9 rounded-lg bg-dark-900 border border-white/10 flex items-center justify-center text-dark-300 hover:text-white hover:border-primary-500/40 transition-colors duration-200"
+            >
+              <ArrowUp className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-dark-500 text-xs">
-            &copy; {currentYear} Pratik Vijay Jadhav. All rights reserved.
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-dark-500 text-xs">
+          <p>
+            &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="text-dark-500 text-xs">
-            Built with Next.js &middot; TailwindCSS &middot; Framer Motion
-          </p>
-          <motion.a
-            href="#home"
-            whileHover={{ scale: 1.1 }}
-            id="back-to-top"
-            className="w-8 h-8 rounded-lg bg-dark-800 border border-white/5 flex items-center justify-center text-dark-400 hover:text-white hover:border-primary-500/40 transition-all duration-300"
-            aria-label="Back to top"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </motion.a>
+          <p>{siteConfig.location}</p>
         </div>
       </div>
     </footer>

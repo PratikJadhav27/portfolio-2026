@@ -50,20 +50,20 @@
 
   /* Buttons */
   .btn-primary {
-    @apply relative overflow-hidden bg-gradient-to-r from-primary-600 to-accent-500 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/25 hover:scale-105 active:scale-95;
+    @apply relative overflow-hidden bg-gradient-to-r from-primary-600 to-accent-500 text-white px-6 py-3 rounded-xl font-semibold transition-colors duration-200 hover:shadow-md hover:shadow-primary-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950;
   }
 
   .btn-secondary {
-    @apply relative border border-primary-500/50 text-primary-400 hover:text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:border-primary-400 hover:bg-primary-500/10 backdrop-blur-sm;
+    @apply relative border border-primary-500/50 text-primary-300 hover:text-white px-6 py-3 rounded-xl font-semibold transition-colors duration-200 hover:border-primary-400 hover:bg-primary-500/10 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950;
   }
 
   /* Glass Cards */
   .card {
-    @apply relative bg-dark-900/60 backdrop-blur-md border border-white/5 rounded-2xl p-6 transition-all duration-300;
+    @apply relative bg-dark-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-6 transition-colors duration-200;
   }
 
   .card:hover {
-    @apply border-primary-500/30 shadow-lg shadow-primary-500/5;
+    @apply border-primary-500/30;
   }
 
   .card-glass {
@@ -137,5 +137,19 @@
 @layer utilities {
   .text-shadow-glow {
     text-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

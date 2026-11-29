@@ -1,9 +1,10 @@
-﻿'use client'
+'use client'
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Download } from 'lucide-react'
+import { siteConfig } from '@/lib/site'
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -101,17 +102,15 @@ const Header = () => {
 
         {/* CTA Button */}
         <div className="hidden md:flex items-center gap-3">
-          <motion.a
-            href="/resume.pdf"
+          <a
+            href={siteConfig.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-primary-600 to-accent-600 text-white text-sm font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-primary-600 to-accent-600 text-white text-sm font-semibold hover:from-primary-500 hover:to-accent-500 transition-colors duration-200"
           >
             <Download className="w-4 h-4" />
             Resume
-          </motion.a>
+          </a>
         </div>
 
         {/* Mobile Menu Toggle */}
