@@ -1,146 +1,122 @@
-﻿'use client'
+'use client'
 
 import { motion } from 'framer-motion'
-import { Brain, Layers, Server, TrendingUp, Cpu, Database } from 'lucide-react'
+import { Brain, Layers, Server, Database, Code2 } from 'lucide-react'
 
 const About = () => {
-  const highlights = [
+  const capabilities = [
     {
-      icon: <Brain className="w-6 h-6" />,
-      title: 'LLM Agents & GenAI',
-      description: 'Building production LLM agents with DSPy/LangGraph, evaluation/observability, and ReAct/tool-calling workflows',
+      icon: <Brain className="w-5 h-5" />,
+      title: 'AI / Machine Learning',
+      description:
+        'LLMs, RAG, agent workflows, NLP, computer vision, deep learning, fine-tuning and model evaluation.',
       color: 'from-primary-500 to-primary-600',
-      glow: 'shadow-primary-500/20',
     },
     {
-      icon: <Server className="w-6 h-6" />,
-      title: 'Distributed AI Backends',
-      description: 'FastAPI, Celery, RabbitMQ, Redis Streams — async, high-throughput AI pipelines with WebSocket streaming',
+      icon: <Server className="w-5 h-5" />,
+      title: 'Backend & Systems',
+      description:
+        'REST APIs, asynchronous processing, background workers, WebSockets, databases, authentication, payments and event-driven workflows.',
       color: 'from-accent-500 to-accent-600',
-      glow: 'shadow-accent-500/20',
     },
     {
-      icon: <Cpu className="w-6 h-6" />,
-      title: 'Multimodal & Computer Vision',
-      description: 'MTCNN, InceptionResnetV1, RF-DETR, hybrid vision-LLM systems for manufacturing, events & satellite imagery',
+      icon: <Code2 className="w-5 h-5" />,
+      title: 'Full Stack & Product Engineering',
+      description:
+        'Applications connecting frontends, APIs, business logic, databases, dashboards and deployment.',
       color: 'from-secondary-500 to-secondary-600',
-      glow: 'shadow-secondary-500/20',
     },
     {
-      icon: <Layers className="w-6 h-6" />,
-      title: 'LLMOps & MLOps',
-      description: 'MLflow, Langfuse, Prometheus, Grafana, Docker, Vertex AI — evaluation, tracing, and telemetry at scale',
-      color: 'from-green-500 to-emerald-600',
-      glow: 'shadow-green-500/20',
+      icon: <Database className="w-5 h-5" />,
+      title: 'Data & Analytics',
+      description:
+        'Data collection, scraping, enrichment, normalization, retrieval datasets, annotation pipelines and forecasting workflows.',
+      color: 'from-blue-500 to-indigo-600',
     },
-  ]
-
-  const metrics = [
-    { icon: <TrendingUp className="w-5 h-5" />, value: '77%', label: 'Agent latency reduced (18s to 4.2s) in production LLM pipeline' },
-    { icon: <TrendingUp className="w-5 h-5" />, value: '34% to 92%', label: 'Accuracy improvement in computer-vision defect detection' },
-    { icon: <Database className="w-5 h-5" />, value: '50K+', label: 'Profiles in AI professional-discovery retrieval system' },
+    {
+      icon: <Layers className="w-5 h-5" />,
+      title: 'MLOps & Infrastructure',
+      description:
+        'Model evaluation, tracing, observability, containerization, cloud ML services, deployment and production monitoring.',
+      color: 'from-green-500 to-emerald-600',
+    },
   ]
 
   return (
     <section id="about" className="py-24 bg-dark-900 relative overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-30" />
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-600/5 rounded-full blur-3xl" />
 
       <div className="relative z-10 container-max section-padding">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
           <span className="section-tag">
             <Brain className="w-4 h-4" />
-            About Me
+            About &amp; What I Build
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-4">
-            Building Production
-            <span className="gradient-text"> AI Systems</span>
+            From Models to
+            <span className="gradient-text"> Production Software</span>
           </h2>
-          <p className="text-dark-400 text-lg max-w-2xl mx-auto">
-            AI/ML Engineer building production LLM agents, multimodal AI systems, and evaluation/observability infrastructure.
-          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <div className="max-w-4xl mx-auto mb-16">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
+            className="card border border-white/10 space-y-4 text-dark-200 text-base md:text-lg leading-relaxed"
           >
-            <h3 className="font-heading text-2xl font-bold text-white mb-6">Professional Summary</h3>
-            <div className="space-y-4 text-dark-300 leading-relaxed">
-              <p>
-                I am an <span className="text-primary-400 font-semibold">AI/ML Engineer</span> specialising in production
-                LLM agents, multimodal AI systems, and evaluation/observability infrastructure. I have shipped
-                production AI services with <span className="text-secondary-400 font-semibold">FastAPI, Docker, GCP/Vertex AI, and MLflow</span>.
-              </p>
-              <p>
-                My expertise spans <span className="text-accent-400 font-semibold">end-to-end AI system architecture</span> —
-                from fine-tuning models with LoRA/PEFT and building hybrid RAG pipelines (FAISS, BM25, Qdrant, cross-encoder
-                reranking) to establishing LLMOps stacks with DSPy, Langfuse, Prometheus, and Redis Streams.
-              </p>
-              <p>
-                I thrive on hard engineering challenges, whether reducing agent latency by{' '}
-                <span className="text-green-400 font-semibold">77%</span> through parallel retrieval and deterministic
-                ranking, or improving defect detection from{' '}
-                <span className="text-green-400 font-semibold">34% to 92%</span> with a hybrid vision-LLM ensemble.
-              </p>
-            </div>
-
-            <div className="mt-8 space-y-3">
-              {metrics.map((metric, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  viewport={{ once: true }}
-                  className="flex items-center gap-4 p-3 rounded-xl bg-dark-800/60 border border-white/5"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-primary-500/15 border border-primary-500/20 flex items-center justify-center text-primary-400 flex-shrink-0">
-                    {metric.icon}
-                  </div>
-                  <div>
-                    <span className="font-heading font-bold text-white text-lg block leading-none mb-1">{metric.value}</span>
-                    <span className="text-dark-400 text-sm leading-tight block">{metric.label}</span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <p>
+              I build AI systems that move beyond notebooks into deployable software. My work spans LLM agents,
+              retrieval systems, computer vision, data pipelines, backend services, full-stack applications and the
+              infrastructure required to evaluate and operate them reliably.
+            </p>
+            <p className="text-dark-300">
+              At <span className="text-primary-400 font-medium">Joshnik AI Labs</span>, I work across AI-powered
+              product workflows involving retrieval and ranking, multimodal processing, asynchronous services, real-time
+              streaming, LLM evaluation and observability. My broader engineering work includes real-estate data
+              ingestion, professional discovery, restaurant ordering and payment workflows, and Linux-based application
+              deployment.
+            </p>
+            <p className="text-dark-300">
+              Previously, I worked on computer-vision systems at <span className="text-white font-medium">Alemeno</span>,
+              a RAG-based agricultural assistant at <span className="text-white font-medium">Atria University</span>, and
+              medical-image classification pipelines at <span className="text-white font-medium">Cheslab</span>. I am
+              interested in AI/ML engineering, GenAI, backend engineering, software systems and MLOps.
+            </p>
           </motion.div>
+        </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-2 gap-4"
-          >
-            {highlights.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.03, y: -4 }}
-                className={`p-5 rounded-2xl bg-dark-800/60 border border-white/5 hover:border-white/10 transition-all duration-300 cursor-default shadow-lg ${item.glow}`}
-              >
-                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white mb-4 shadow-lg`}>
-                  {item.icon}
-                </div>
-                <h4 className="font-heading font-semibold text-white text-sm mb-2">{item.title}</h4>
-                <p className="text-dark-400 text-xs leading-relaxed">{item.description}</p>
-              </motion.div>
-            ))}
-          </motion.div>
+        <div className="mb-6 text-center">
+          <h3 className="font-heading text-2xl font-bold text-white mb-2">What I Build</h3>
+          <p className="text-dark-400 text-sm md:text-base">
+            Core engineering capabilities across AI systems, backend services, data pipelines and infrastructure
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+          {capabilities.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              viewport={{ once: true }}
+              className="card border border-white/10 hover:border-primary-500/30 transition-colors duration-200"
+            >
+              <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white mb-4`}>
+                {item.icon}
+              </div>
+              <h4 className="font-heading font-semibold text-white text-base mb-2">{item.title}</h4>
+              <p className="text-dark-400 text-sm leading-relaxed">{item.description}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

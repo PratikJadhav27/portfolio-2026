@@ -1,75 +1,46 @@
 ﻿'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowDown, Github, Linkedin, Mail, Download, ExternalLink, Cpu, Brain, Code2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { ArrowDown, Github, Linkedin, Mail, Download, ArrowRight, Zap, Building2, Users } from 'lucide-react'
+import { siteConfig } from '@/lib/site'
 
 const Hero = () => {
-  const [displayText, setDisplayText] = useState('')
-  const [currentIndex, setCurrentIndex] = useState(0)
-
-  const roles = [
-    'AI/ML Engineer',
-    'LLM Agent Builder',
-    'Computer Vision Expert',
-    'RAG & NLP Specialist',
-    'LLMOps Engineer',
-  ]
-
-  useEffect(() => {
-    let timeout: NodeJS.Timeout
-    const currentRole = roles[currentIndex]
-    let charIndex = 0
-    let isDeleting = false
-
-    const type = () => {
-      if (!isDeleting) {
-        setDisplayText(currentRole.slice(0, charIndex + 1))
-        charIndex++
-        if (charIndex === currentRole.length) {
-          isDeleting = true
-          timeout = setTimeout(type, 2000)
-        } else {
-          timeout = setTimeout(type, 60)
-        }
-      } else {
-        setDisplayText(currentRole.slice(0, charIndex - 1))
-        charIndex--
-        if (charIndex === 0) {
-          isDeleting = false
-          setCurrentIndex((prev) => (prev + 1) % roles.length)
-          timeout = setTimeout(type, 300)
-        } else {
-          timeout = setTimeout(type, 30)
-        }
-      }
-    }
-
-    timeout = setTimeout(type, 500)
-    return () => clearTimeout(timeout)
-  }, [currentIndex])
-
-  const stats = [
-    { value: '92%', label: 'Defect Detection Accuracy', icon: <Cpu className="w-4 h-4" /> },
-    { value: '77%', label: 'LLM Latency Reduction', icon: <Brain className="w-4 h-4" /> },
-    { value: '4+', label: 'AI Roles & Internships', icon: <Code2 className="w-4 h-4" /> },
+  const impactMetrics = [
+    {
+      value: '77%',
+      label: 'Agent latency reduction (18s to 4.2s)',
+      context: 'Brand-intelligence workflow',
+      icon: <Zap className="w-4 h-4" />,
+    },
+    {
+      value: '16K+',
+      label: 'Brands covered',
+      context: 'Brand-intelligence system',
+      icon: <Building2 className="w-4 h-4" />,
+    },
+    {
+      value: '50K+',
+      label: 'Professional profiles',
+      context: 'AI-powered discovery and retrieval workflow',
+      icon: <Users className="w-4 h-4" />,
+    },
   ]
 
   const socialLinks = [
     {
-      href: 'https://github.com/PratikJadhav27',
+      href: siteConfig.github,
       icon: <Github className="w-5 h-5" />,
       label: 'GitHub',
       id: 'hero-github',
     },
     {
-      href: 'https://www.linkedin.com/in/pratik-jadhav07/',
+      href: siteConfig.linkedin,
       icon: <Linkedin className="w-5 h-5" />,
       label: 'LinkedIn',
       id: 'hero-linkedin',
     },
     {
-      href: 'mailto:pratikja13@gmail.com',
+      href: `mailto:${siteConfig.email}`,
       icon: <Mail className="w-5 h-5" />,
       label: 'Email',
       id: 'hero-email',
@@ -78,158 +49,132 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-dark-950">
-      <div className="absolute inset-0 grid-bg opacity-50" />
+      <div className="absolute inset-0 grid-bg opacity-40" />
 
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-primary-600 blur-[120px]"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
-          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-accent-600 blur-[120px]"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.1, 1], opacity: [0.08, 0.15, 0.08] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 4 }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-secondary-700 blur-[150px]"
-        />
+        <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-primary-600/15 blur-[120px]" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-accent-600/10 blur-[120px]" />
       </div>
 
-      <div className="relative z-10 container-max section-padding text-center py-32">
+      <div className="relative z-10 container-max section-padding text-center py-28 md:py-32">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.5 }}
           className="inline-flex items-center gap-2 mb-6"
         >
           <span className="section-tag">
-            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            Open to opportunities &nbsp;&#183;&nbsp; Pune, Maharashtra
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+            AI/ML Engineer at Joshnik AI Labs &nbsp;&#183;&nbsp; {siteConfig.location}
           </span>
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-4 leading-tight"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="font-heading text-5xl md:text-7xl font-bold text-white mb-4 leading-tight tracking-tight"
         >
-          Pratik Vijay
-          <br />
-          <span className="gradient-text">Jadhav</span>
+          Pratik <span className="gradient-text">Jadhav</span>
         </motion.h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
-          className="text-xl md:text-2xl text-dark-300 font-medium mb-6 h-8"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-lg md:text-2xl font-heading font-semibold gradient-text-blue mb-6"
         >
-          <span className="gradient-text-blue">{displayText}</span>
-          <span className="animate-pulse text-primary-400">|</span>
-        </motion.div>
+          {siteConfig.roleTitle}
+        </motion.p>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="text-dark-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="text-dark-300 text-base md:text-lg max-w-3xl mx-auto mb-10 leading-relaxed"
         >
-          Building <span className="text-primary-400 font-medium">production-ready AI systems</span> — LLM agents,
-          multimodal AI, distributed ML backends. B.Tech CS @ Atria University{' '}
-          <span className="text-accent-400 font-medium">(CGPA: 8.53/10.0)</span>.
+          I build intelligent systems, scalable backends and production software across LLMs, RAG, computer vision,
+          APIs, databases, data pipelines and ML infrastructure. My work spans AI systems engineering, backend
+          development, full-stack applications and the infrastructure needed to operate reliable software.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.65 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
         >
-          <motion.a
+          <a
             href="#projects"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
             id="hero-view-projects"
             className="btn-primary flex items-center justify-center gap-2 text-base"
           >
-            <ExternalLink className="w-5 h-5" />
-            View My Projects
-          </motion.a>
-          <motion.a
-            href="/resume.pdf"
+            View My Work
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href={siteConfig.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
             id="hero-download-resume"
             className="btn-secondary flex items-center justify-center gap-2 text-base"
           >
-            <Download className="w-5 h-5" />
+            <Download className="w-4 h-4" />
             Download Resume
-          </motion.a>
+          </a>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.8 }}
-          className="flex justify-center gap-4 mb-16"
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="flex justify-center gap-3 mb-14"
         >
           {socialLinks.map((link) => (
-            <motion.a
+            <a
               key={link.id}
               id={link.id}
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.15, y: -2 }}
-              whileTap={{ scale: 0.9 }}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               aria-label={link.label}
-              className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-dark-400 hover:text-white hover:border-primary-500/50 hover:bg-primary-500/10 transition-all duration-300"
+              className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-dark-300 hover:text-white hover:border-primary-500/50 hover:bg-primary-500/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
             >
               {link.icon}
-            </motion.a>
+            </a>
           ))}
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.95 }}
-          className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-16"
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10"
         >
-          {stats.map((stat, i) => (
-            <motion.div
+          {impactMetrics.map((stat) => (
+            <div
               key={stat.label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 1.0 + i * 0.1 }}
-              className="card-glass p-4 rounded-2xl text-center border border-white/10"
+              className="card-glass p-5 rounded-2xl text-left border border-white/10"
             >
-              <div className="flex items-center justify-center gap-1.5 text-primary-400 mb-1">
-                {stat.icon}
+              <div className="flex items-center justify-between mb-2">
+                <div className="font-heading font-bold text-2xl md:text-3xl gradient-text">{stat.value}</div>
+                <span className="text-primary-400">{stat.icon}</span>
               </div>
-              <div className="font-heading font-bold text-2xl md:text-3xl gradient-text">{stat.value}</div>
-              <div className="text-dark-400 text-xs mt-1 leading-tight">{stat.label}</div>
-            </motion.div>
+              <div className="text-white text-sm font-medium leading-snug">{stat.label}</div>
+              <div className="text-dark-400 text-xs mt-1">{stat.context}</div>
+            </div>
           ))}
         </motion.div>
       </div>
 
-      <motion.a
+      <a
         href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-dark-500 hover:text-primary-400 transition-colors duration-300"
+        aria-label="Scroll to About section"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-dark-400 hover:text-primary-400 transition-colors duration-200"
       >
         <span className="text-xs font-medium tracking-widest uppercase">Scroll</span>
-        <ArrowDown className="w-5 h-5 animate-bounce" />
-      </motion.a>
+        <ArrowDown className="w-4 h-4" />
+      </a>
     </section>
   )
 }
